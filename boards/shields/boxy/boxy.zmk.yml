@@ -1,0 +1,11 @@
+file_format: "1"
+id: boxy
+name: Boxy
+type: shield
+requires: [pro_micro]
+features:
+  - keys
+  - studio
+siblings:
+  - boxy_left
+  - boxy_right

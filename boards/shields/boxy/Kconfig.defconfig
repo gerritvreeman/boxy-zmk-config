@@ -1,0 +1,16 @@
+if SHIELD_BOXY_LEFT
+
+config ZMK_KEYBOARD_NAME
+    default "Boxy"
+
+config ZMK_SPLIT_ROLE_CENTRAL
+    default y
+
+endif
+
+if SHIELD_BOXY_LEFT || SHIELD_BOXY_RIGHT
+
+config ZMK_SPLIT
+    default y
+
+endif
