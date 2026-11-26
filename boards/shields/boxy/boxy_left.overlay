@@ -1,1 +1,36 @@
 #include "boxy.dtsi"
+#include "boxy_trackpoint.dtsi"
+
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+#include <input/processors/scaler.dtsi>
+#include <input/processors/code_mapper.dtsi>
+
+/ {
+    /*
+     * Convert left TrackPoint movement into scrolling:
+     * X movement -> horizontal scroll
+     * Y movement -> vertical scroll
+     */
+    boxy_xy_to_scroll: boxy_xy_to_scroll {
+        compatible = "zmk,input-processor-code-mapper";
+        #input-processor-cells = <0>;
+        type = <INPUT_EV_REL>;
+
+        map = <INPUT_REL_X INPUT_REL_HWHEEL>,
+              <INPUT_REL_Y INPUT_REL_WHEEL>;
+    };
+
+    boxy_left_scroll_listener: boxy_left_scroll_listener {
+        compatible = "zmk,input-listener";
+        status = "okay";
+        device = <&boxy_mouse_ps2>;
+
+        /*
+         * Reduce movement to one quarter before converting it to
+         * scroll-wheel events.
+         */
+        input-processors =
+            <&zip_xy_scaler 1 4>,
+            <&boxy_xy_to_scroll>;
+    };
+};
