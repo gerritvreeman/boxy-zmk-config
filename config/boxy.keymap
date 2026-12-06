@@ -6,10 +6,18 @@
 
         default_layer {
             bindings = <
-                &none &none &none &none &none &none  &none &none &none &none &none &none
-                &none &none &none &none &none &none  &none &none &none &none &none &none
-                &none &none &none &none &none &none  &none &none &none &none &none &none
-                &none &none &none &none &none &none  &none &none &none &none &none &none
+                &kp ESC  &kp Q  &kp W    &kp F    &kp P   &kp G    &kp J   &kp L   &kp U     &kp Y    &kp SEMI &kp BSPC
+                &kp LCTL &kp A  &kp R    &kp S    &kp T   &kp D    &kp H   &kp N   &kp K     &kp I    &kp O    &kp RCTL
+                &kp LSFT &kp Z  &kp X    &kp C    &kp V   &kp B    &kp K   &kp M   &kp COMMA &kp DOT  &kp FSLH &kp RSFT
+                &mo 1    &trans &kp LALT &kp LGUI &mo 1   &kp SPC  &kp SPC &mo 1   &kp RGUI  &kp RALT &trans   &mo 1
+            >;
+        };
+        number_layer {
+            bindings = <
+                &trans &kp STAR &kp 7  &kp 8  &kp 9   &kp MINUS  &kp J   &kp L   &kp U    &kp Y    &kp SEMI &kp BSPC
+                &trans &kp FSLH &kp 4  &kp 5  &kp 6   &kp PLUS   &kp H   &kp N   &kp K    &kp I    &kp O    &kp RCTL
+                &trans &kp 0    &kp 1  &kp 2  &kp 3   &kp DOT    &kp K   &kp M   &kp RBKT &kp DOT  &kp FSLH &kp RSFT
+                &trans &trans   &trans &trans &trans  &trans     &trans  &trans  &trans   &kp RALT &trans   &mo FUN
             >;
         };
     };
